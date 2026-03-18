@@ -1,0 +1,88 @@
+<pre><code><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Audio RM - Atividade 1</title>
+</head>
+
+<body>
+
+<h2>Controle de Áudio</h2>
+
+<audio id="audio1" controls>
+    <source src="hino.mp3" type="audio/mpeg">
+</audio>
+
+<br><br>
+
+<button onclick="mostrarTempo()">currentTime</button>
+<button onclick="mutar()">muted</button>
+<button onclick="verificarPause()">paused</button>
+<button onclick="velocidade()">playbackRate</button>
+<button onclick="estadoPronto()">readyState</button>
+<button onclick="verSeeking()">seeking</button>
+<button onclick="mostrarControles()">controls</button>
+<button onclick="recarregar()">load</button>
+<button onclick="duracao()">duration</button>
+<button onclick="verFinal()">ended</button>
+
+<p id="info"></p>
+
+<script>
+
+var audio = document.getElementById("audio1");
+
+function mostrarTempo(){
+    document.getElementById("info").innerHTML =
+    "Tempo atual do áudio: " + audio.currentTime + " segundos";
+}
+
+function mutar(){
+    audio.muted = !audio.muted;
+}
+
+function verificarPause(){
+    document.getElementById("info").innerHTML =
+    "O áudio está pausado? " + audio.paused;
+}
+
+function velocidade(){
+    audio.playbackRate = 2;
+    document.getElementById("info").innerHTML =
+    "Velocidade alterada para 2x";
+}
+
+function estadoPronto(){
+    document.getElementById("info").innerHTML =
+    "readyState: " + audio.readyState;
+}
+
+function verSeeking(){
+    document.getElementById("info").innerHTML =
+    "O áudio está buscando posição? " + audio.seeking;
+}
+
+function mostrarControles(){
+    audio.controls = !audio.controls;
+}
+
+function recarregar(){
+    audio.load();
+}
+
+function duracao(){
+    document.getElementById("info").innerHTML =
+    "Duração total: " + audio.duration + " segundos";
+}
+
+function verFinal(){
+    document.getElementById("info").innerHTML =
+    "O áudio terminou? " + audio.ended;
+}
+
+</script>
+
+</body>
+</html>
+</code>

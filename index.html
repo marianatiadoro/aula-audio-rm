@@ -1,0 +1,30 @@
+<pre><code><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Audio RM</title>
+</head>
+<body>
+    <audio id="a1" controls>
+        <source src="hino.mp3">
+    </audio>
+    <button id="btnplay" onclick="play1()">Play</button>
+    <button id="btnpause" onclick="pause1()">Pause</button>
+    <button id="btnmute" onclick="mute()">Mute</button>
+    <script>
+        var a = document.getElementById("a1");
+        function play1(){
+            a.play();
+        }
+
+        function pause1(){
+            a.pause();
+        }
+
+        function mute(){
+            a.muted = !a.muted;
+        }
+    </script>
+</body>
+</html></code></pre>
